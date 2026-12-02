@@ -50,12 +50,22 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -p "$VPS_SSH_PORT" -H "${{ secrets.VPS_SSH_HOST }}" >> ~/.ssh/known_hosts
 
+      # Same safety rules as deploy.sh: the path must end in /milano/,
+      # old files are deleted only after the new ones are uploaded, and rsync
+      # stops if it would delete more than 500 files.
       - name: Deploy via rsync
+        env:
+          DEPLOY_PATH: ${{ secrets.VPS_DEPLOY_PATH }}
+          SSH_TARGET: ${{ secrets.VPS_SSH_USER }}@${{ secrets.VPS_SSH_HOST }}
         run: |
-          rsync -avz --delete \
+          if [[ "$DEPLOY_PATH" != /*/milano/ ]]; then
+            echo "::error::VPS_DEPLOY_PATH must be an absolute path ending in /milano/."
+            exit 1
+          fi
+          rsync -avz --delete --delete-after --max-delete=500 \
             -e "ssh -p $VPS_SSH_PORT" \
             ./dist/ \
-            "${{ secrets.VPS_SSH_USER }}@${{ secrets.VPS_SSH_HOST }}:${{ secrets.VPS_DEPLOY_PATH }}"
+            "$SSH_TARGET:$DEPLOY_PATH"
 
       - name: Purge Cloudflare cache
         run: |

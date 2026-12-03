@@ -18,4 +18,4 @@ The **Product Page** panel in the Customizer controls the layout and behavior of
 - **Recently Viewed Products** — enable, limit, columns, carousel mode
 - **Product Badges** — sale, new, pre-order, and sold out badges with custom labels and colors
 
-For detailed setup instructions, see [Single product](../single-product/).
+For detailed setup instructions, see [Single product](../../single-product/).

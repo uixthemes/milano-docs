@@ -63,7 +63,7 @@ Colors apply to all icons in the bar. You cannot color individual icons differen
 
 ## What happens on desktop
 
-The bottom bar hides automatically on screens wider than the mobile breakpoint. You don't need to do anything. If you want a persistent navigation on desktop, use the [sticky header](../header/sticky-header/) instead.
+The bottom bar hides automatically on screens wider than the mobile breakpoint. You don't need to do anything. If you want a persistent navigation on desktop, use the [sticky header](../../header/sticky-header/) instead.
 
 ## Troubleshooting
 

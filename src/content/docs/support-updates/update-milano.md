@@ -24,11 +24,10 @@ Milano can check for updates and install them from your WordPress dashboard once
 1. Make sure your purchase code is registered. Go to **Milano → Dashboard → License** and confirm your code is active.
 
    :::caution
-   Automatic updates will not work until you register your purchase code. See [Register your purchase code](../getting-started/register-purchase-code/) if you need help.
+   Automatic updates will not work until you register your purchase code. See [Register your purchase code](../../getting-started/register-purchase-code/) if you need help.
    :::
 
-2. Go to **Dashboard → Updates** in your WordPress admin.
-   3. If a Milano update is available, you will see it listed under the Themes section. Click **Update Now** next to Milano.
+2. Go to **Dashboard → Updates** in your WordPress admin. 3. If a Milano update is available, you will see it listed under the Themes section. Click **Update Now** next to Milano.
 
 3. Wait for WordPress to download and install the update. The page will show a success message when it finishes.
 
@@ -52,8 +51,7 @@ Use this method if automatic updates are not working or if you prefer to control
 
 5. Go to **Appearance → Themes → Add New → Upload Theme**.
 
-6. Click **Choose File**, select the new Milano zip file, then click **Install Now**.
-   7. WordPress will tell you that the theme is already installed. This is expected. **Do not click "Replace current with uploaded" yet** — read the next step first.
+6. Click **Choose File**, select the new Milano zip file, then click **Install Now**. 7. WordPress will tell you that the theme is already installed. This is expected. **Do not click "Replace current with uploaded" yet** — read the next step first.
 
 7. If you have made any direct changes to Milano's files (not recommended), those changes will be lost. If you only use the Customizer and a child theme, you can safely click **Replace current with uploaded**.
 
@@ -63,7 +61,7 @@ Use this method if automatic updates are not working or if you prefer to control
 
 A child theme inherits Milano's styles and templates. When you update Milano, your child theme stays in place and continues to work.
 
-There is one thing to watch for. If a Milano update changes a template file that your child theme overrides, you may need to update your child theme's copy of that file. Check the [changelog](./changelog/) for each release to see if any templates changed.
+There is one thing to watch for. If a Milano update changes a template file that your child theme overrides, you may need to update your child theme's copy of that file. Check the [changelog](../changelog/) for each release to see if any templates changed.
 
 :::note
 If you are not sure whether you use a child theme, go to **Appearance → Themes**. If you see "Milano Child" listed as your active theme, you are using one.
@@ -72,7 +70,7 @@ If you are not sure whether you use a child theme, go to **Appearance → Themes
 ## Troubleshooting
 
 **Problem:** "The update failed and my site looks broken."
-**Fix:** Restore your backup. Then try the manual update method. If the problem repeats, contact [support](./support-policy/) with your WordPress version, PHP version, and a description of what broke.
+**Fix:** Restore your backup. Then try the manual update method. If the problem repeats, contact [support](../support-policy/) with your WordPress version, PHP version, and a description of what broke.
 
 **Problem:** "I don't see an update notification."
 **Fix:** Make sure your purchase code is registered under **Milano → Dashboard → License**. If it is registered and you still see no update, check that you downloaded Milano directly from ThemeForest — grey-market copies do not receive updates.

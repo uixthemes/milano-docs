@@ -28,7 +28,7 @@ To edit these pages:
    - Add additional blocks above or below the main block — trust content, banners, or payment icons.
 
 :::tip
-Block-based cart and checkout pages use client-side rendering. Milano's classic cart features — auto-update, urgency banner, trust badges, recommendations — only work with the classic shortcode pages. If you want those features, switch to the [classic cart and checkout](./classic-cart-checkout/).
+Block-based cart and checkout pages use client-side rendering. Milano's classic cart features — auto-update, urgency banner, trust badges, recommendations — only work with the classic shortcode pages. If you want those features, switch to the [classic cart and checkout](../classic-cart-checkout/).
 :::
 
 ## Switch back to classic
@@ -39,4 +39,4 @@ To use the classic shortcode cart and checkout instead:
 2. Add the shortcode `[woocommerce_cart]` to the cart page and `[woocommerce_checkout]` to the checkout page.
 3. Go to **WooCommerce → Settings → Advanced → Page setup** and assign the new pages.
 
-Then configure the classic features: [Classic cart & checkout](./classic-cart-checkout/).
+Then configure the classic features: [Classic cart & checkout](../classic-cart-checkout/).

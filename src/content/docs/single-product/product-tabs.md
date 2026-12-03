@@ -15,7 +15,7 @@ All settings live under **Appearance → Customize → Product Page → Tabs**.
 By default, tabs are enabled. Turn off the **Enable tabs** toggle to remove all product tabs entirely.
 
 :::caution
-If you disable product tabs and do not turn on standalone reviews, customers cannot see or leave reviews. See [Product reviews](./product-reviews/).
+If you disable product tabs and do not turn on standalone reviews, customers cannot see or leave reviews. See [Product reviews](../product-reviews/).
 :::
 
 ## Tab style

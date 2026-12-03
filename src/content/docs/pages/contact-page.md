@@ -82,7 +82,7 @@ Set a background image for the contact page header:
 2. Click the **gear icon** (Page Settings) in the top-left corner.
 3. Under **Page Header**, upload a background image.
 
-See [Page header](./page-header/) for all available settings.
+See [Page header](../page-header/) for all available settings.
 
 ## Add to navigation
 
@@ -94,4 +94,4 @@ Add the contact page to your main menu so visitors can find it:
 4. Drag it to your preferred position.
 5. Click **Save menu**.
 
-See [Create a menu](../navigation/create-a-menu/) for detailed menu instructions.
+See [Create a menu](../../navigation/create-a-menu/) for detailed menu instructions.

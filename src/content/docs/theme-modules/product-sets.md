@@ -93,5 +93,5 @@ _Placeholder: Frontend product page with the Product Sets section below the summ
 
 ## Next steps
 
-- [Complementary Products](./complementary-products/) — Show a single list of "pairs well with" items instead of curated sets.
-- [Product Tabs](./product-tabs/) — Reorder tabs or add custom tabs that can sit alongside the sets section.
+- [Complementary Products](../complementary-products/) — Show a single list of "pairs well with" items instead of curated sets.
+- [Product Tabs](../product-tabs/) — Reorder tabs or add custom tabs that can sit alongside the sets section.

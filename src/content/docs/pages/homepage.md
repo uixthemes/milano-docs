@@ -55,4 +55,4 @@ The demo gives you a fully designed homepage you can customize. Edit it with Ele
 When editing your homepage with Elementor, open **Page Settings** (gear icon in the top-left corner) to configure:
 
 - **Page Header** — show or hide the banner area on this page.
-- **Transparent Header** — use a transparent header that overlays the hero section. See [Transparent header](../header/transparent-header/).
+- **Transparent Header** — use a transparent header that overlays the hero section. See [Transparent header](../../header/transparent-header/).

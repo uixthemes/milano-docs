@@ -8,14 +8,14 @@ draft: false
 
 Milano ships with a set of pre-built demos — full storefronts with pages, products, menus, and Customizer settings already configured. Importing a demo is the fastest way to a working site. You can then replace the content, products, and images with your own.
 
-The [setup wizard](./use-the-setup-wizard/) offers the demo import as its last step, right after registering your purchase code and installing the required plugins. You can also import a demo at any time from the WP admin.
+The [setup wizard](../use-the-setup-wizard/) offers the demo import as its last step, right after registering your purchase code and installing the required plugins. You can also import a demo at any time from the WP admin.
 
 ## Before you import
 
 You need three things in place first:
 
-1. **Milano is installed and activated** — see [Install Milano](./install-milano/).
-2. **WooCommerce and Elementor are installed and active** — see [Install required plugins](./install-required-plugins/).
+1. **Milano is installed and activated** — see [Install Milano](../install-milano/).
+2. **WooCommerce and Elementor are installed and active** — see [Install required plugins](../install-required-plugins/).
 3. **A clean site is recommended** — demos work best on a fresh WordPress install. If you have existing content, back it up first.
 
 ## What a demo import does

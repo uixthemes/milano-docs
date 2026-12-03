@@ -91,7 +91,7 @@ This is the most common approach.
 4. Translate the strings you need.
 5. Save to the **custom** location so updates do not overwrite your work.
 
-See the full [Loco Translate guide](./translate-milano-with-loco-translate/) for step-by-step instructions.
+See the full [Loco Translate guide](../translate-milano-with-loco-translate/) for step-by-step instructions.
 
 ### Option 2 — Use Polylang's string translation
 

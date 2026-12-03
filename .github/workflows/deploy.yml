@@ -1,12 +1,15 @@
 name: Deploy docs
 
+# Builds the site and uploads it to the VPS with a deploy key that can only
+# rsync into /var/www/docs.uix.store/htdocs/.
+#
+# Secrets (shared at the uixthemes org level): VPS_SSH_HOST, VPS_SSH_KEY,
+# VPS_KNOWN_HOSTS, VPS_SSH_PORT (optional), CLOUDFLARE_ZONE_ID,
+# CLOUDFLARE_API_TOKEN.
+
 on:
-  # Auto-deploy on push to `main` is disabled until VPS secrets are configured.
-  # To re-enable: uncomment the `push:` trigger below. Secrets needed:
-  # VPS_SSH_HOST, VPS_SSH_USER, VPS_SSH_KEY, VPS_DEPLOY_PATH,
-  # VPS_SSH_PORT (optional), CLOUDFLARE_ZONE_ID, CLOUDFLARE_API_TOKEN.
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -14,22 +17,34 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  # This site's folder under /var/www/docs.uix.store/htdocs/ on the VPS.
+  # The only line that differs between docs repos.
+  SITE_DIR: milano
   VPS_SSH_PORT: ${{ secrets.VPS_SSH_PORT || '22' }}
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      # An empty or nested SITE_DIR would make rsync --delete work on htdocs
+      # itself and remove the other docs sites.
+      - name: Check SITE_DIR
+        run: |
+          if [[ ! "$SITE_DIR" =~ ^[a-z0-9-]+$ ]]; then
+            echo "::error::SITE_DIR must be a plain folder name like 'motta' (got: '$SITE_DIR')."
+            exit 1
+          fi
+
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0 # needed for Starlight `lastUpdated` from git history
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -40,37 +55,45 @@ jobs:
       - name: Build site
         run: pnpm build
 
-      - name: Setup SSH
-        uses: webfactory/ssh-agent@v0.9.0
-        with:
-          ssh-private-key: ${{ secrets.VPS_SSH_KEY }}
-
-      - name: Add VPS to known_hosts
-        run: |
-          mkdir -p ~/.ssh
-          ssh-keyscan -p "$VPS_SSH_PORT" -H "${{ secrets.VPS_SSH_HOST }}" >> ~/.ssh/known_hosts
-
-      # Same safety rules as deploy.sh: the path must end in /milano/,
-      # old files are deleted only after the new ones are uploaded, and rsync
-      # stops if it would delete more than 500 files.
-      - name: Deploy via rsync
+      # Writes the deploy key to a file only this job can read, without a
+      # third-party action. VPS_KNOWN_HOSTS is the VPS's fingerprint, saved
+      # from a trusted machine, so the deploy can't be sent to a server
+      # pretending to be the VPS.
+      - name: Setup SSH key
         env:
-          DEPLOY_PATH: ${{ secrets.VPS_DEPLOY_PATH }}
-          SSH_TARGET: ${{ secrets.VPS_SSH_USER }}@${{ secrets.VPS_SSH_HOST }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
         run: |
-          if [[ "$DEPLOY_PATH" != /*/milano/ ]]; then
-            echo "::error::VPS_DEPLOY_PATH must be an absolute path ending in /milano/."
+          if [[ -z "$VPS_SSH_KEY" || -z "$VPS_KNOWN_HOSTS" ]]; then
+            echo "::error::The VPS_SSH_KEY or VPS_KNOWN_HOSTS secret is missing."
             exit 1
           fi
-          rsync -avz --delete --delete-after --max-delete=500 \
-            -e "ssh -p $VPS_SSH_PORT" \
+          install -m 700 -d ~/.ssh
+          (umask 077 && printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key)
+          printf '%s\n' "$VPS_KNOWN_HOSTS" >> ~/.ssh/known_hosts
+
+      # Paths are relative to htdocs, because the key is limited by rrsync.
+      # --no-owner/--no-group: files belong to root on the server.
+      # --chmod: files readable by Nginx, whatever the build machine used.
+      # --delete-after: remove old files only once the new ones are uploaded.
+      # --max-delete: stop if the deploy would delete an unusual number of files.
+      - name: Upload with rsync
+        env:
+          VPS_SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
+        run: |
+          rsync -rlptvz --no-owner --no-group --chmod=D755,F644 \
+            --delete --delete-after --max-delete=500 \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -p $VPS_SSH_PORT" \
             ./dist/ \
-            "$SSH_TARGET:$DEPLOY_PATH"
+            "root@$VPS_SSH_HOST:$SITE_DIR/"
 
       - name: Purge Cloudflare cache
+        env:
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           curl --silent --show-error --fail \
-            -X POST "https://api.cloudflare.com/client/v4/zones/${{ secrets.CLOUDFLARE_ZONE_ID }}/purge_cache" \
-            -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
+            -X POST "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE_ID/purge_cache" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             -H "Content-Type: application/json" \
-            --data '{"prefixes":["docs.uix.store/milano/"]}'
+            --data "{\"prefixes\":[\"docs.uix.store/$SITE_DIR/\"]}"

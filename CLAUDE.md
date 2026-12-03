@@ -64,14 +64,15 @@ draft: false # set true to hide from prod build
 
 ## Deploying
 
-Manual: `./deploy.sh` (build + rsync to the VPS; config in a gitignored `.env`). `.github/workflows/deploy.yml` is `workflow_dispatch` only. See `README.md` "Deploying".
+- Every push to `main` deploys to production via `.github/workflows/deploy.yml` (build, rsync to the VPS, Cloudflare purge). Run it by hand with `gh workflow run deploy.yml`.
+- The target folder is `SITE_DIR` at the top of the workflow. Secrets are shared at the `uixthemes` org level.
+- There's no local deploy script: deploy only through the workflow.
 
 ## Key files
 
 | File                                 | Purpose                                                |
 | ------------------------------------ | ------------------------------------------------------ |
 | `.claude/skills/write-docs/SKILL.md` | Writing standards, page patterns, screenshot standards |
-| `deploy.sh`                          | Build + rsync deploy                                   |
 | `astro.config.mjs`                   | Site config, base path, sidebar                        |
 | `src/content.config.ts`              | Starlight content collection schema                    |
 

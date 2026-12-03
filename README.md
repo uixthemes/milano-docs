@@ -58,49 +58,23 @@ pnpm exec markdownlint-cli2 "**/*.md"
 
 ## Deploying
 
-`main` is production. The site is static: you build it locally and copy `./dist/` to the VPS with `rsync` over SSH.
+`main` is production. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site, `rsync`s `./dist/` to the VPS, and purges the Cloudflare cache for `/milano/`. To deploy without pushing, run `gh workflow run deploy.yml` or use **Run workflow** on the **Actions** tab.
 
-### Deploy with `deploy.sh`
-
-Create a gitignored `.env` in the repo root:
-
-```bash
-SSH_TARGET=user@host        # or a Host alias from ~/.ssh/config
-SSH_PORT=22
-DEPLOY_PATH=/absolute/path/to/milano/   # must end in /milano/
-DEPLOY_OWNER=                           # optional, for example www-data:www-data
-```
-
-Then run:
-
-```bash
-./deploy.sh --dry-run   # show what would change
-./deploy.sh             # build + deploy
-```
-
-The script warns if you're not on `main` or have uncommitted changes. It also stops if `rsync --delete` would remove more than 500 server files. `deploy.sh` doesn't purge Cloudflare, so purge `/milano/*` yourself if the old pages stay cached.
+The secrets are shared at the `uixthemes` organization level: `VPS_SSH_HOST`, `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS`, `VPS_SSH_PORT` (optional), `CLOUDFLARE_ZONE_ID`, `CLOUDFLARE_API_TOKEN`.
 
 ### Nginx
 
-Inside the existing `docs.uix.store` server block:
+Inside the `docs.uix.store` server block, `/milano/` must serve the folder the workflow uploads to. For example:
 
 ```nginx
 location /milano/ {
-    alias /var/www/docs.uix.store/milano/;
+    alias /path/to/docs-root/milano/;
     try_files $uri $uri/ $uri/index.html =404;
     index index.html;
 }
 ```
 
-Adjust the path to match your server. The site uses `trailingSlash: 'always'`, so keep URLs consistent to avoid redirect loops and duplicate URLs.
-
-### GitHub Actions (manual)
-
-`.github/workflows/deploy.yml` does the same job from CI, but only runs from the **Actions** tab (`workflow_dispatch`). The `push` trigger is commented out. To turn it on, add these repo secrets and uncomment the trigger:
-
-- `VPS_SSH_HOST`, `VPS_SSH_USER`, `VPS_SSH_KEY`, `VPS_DEPLOY_PATH`
-- `VPS_SSH_PORT` (optional, defaults to 22)
-- `CLOUDFLARE_ZONE_ID`, `CLOUDFLARE_API_TOKEN` (scope the token to **Zone → Cache Purge** only)
+Replace `/path/to/docs-root/` with the folder on your server. The site uses `trailingSlash: 'always'`, so keep URLs consistent to avoid redirect loops and duplicate URLs.
 
 ## Project structure
 
@@ -113,6 +87,5 @@ Adjust the path to match your server. The site uses `trailingSlash: 'always'`, s
 │   ├── assets/                 # screenshots & images (mirror docs structure)
 │   └── styles/custom.css       # brand overrides
 ├── public/                     # static files served as-is
-├── .github/workflows/          # manual deploy workflow
-└── deploy.sh                   # build + rsync deploy
+└── .github/workflows/          # deploy on push to main
 ```

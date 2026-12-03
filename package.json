@@ -25,13 +25,13 @@
     ]
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.39.2",
-    "astro": "^6.3.3",
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.14",
     "sharp": "^0.34.5",
-    "starlight-image-zoom": "0.14.2"
+    "starlight-image-zoom": "0.16.3"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.9",
+    "@astrojs/check": "0.9.12",
     "husky": "^9.1.7",
     "lint-staged": "^17.0.4",
     "markdownlint-cli2": "^0.22.1",

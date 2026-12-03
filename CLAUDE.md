@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-User documentation for the Milano WordPress theme, built with **Astro 6 + Starlight 0.39**. Hosted at `https://docs.uix.store/milano/`. Pure documentation site — no API routes, no server code, no database.
+User documentation for the Milano WordPress theme, built with **Astro 7 + Starlight 0.43**. Hosted at `https://docs.uix.store/milano/`. Pure documentation site — no API routes, no server code, no database.
 
 ## Developer commands
 

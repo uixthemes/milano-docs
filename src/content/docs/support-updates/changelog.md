@@ -1,6 +1,6 @@
 ---
 title: Changelog
-description: Track what changed in each Milano release.
+description: 'See what changed in each release of the Milano WordPress theme: new features, fixes, and changes that may affect your site.'
 sidebar:
   order: 4
 ---

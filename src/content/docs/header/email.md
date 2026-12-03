@@ -1,6 +1,6 @@
 ---
 title: Email
-description: Show your email address in the header.
+description: Show your store email address in the Milano header and set where the email element gets its address from.
 sidebar:
   order: 12
 ---

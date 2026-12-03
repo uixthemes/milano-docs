@@ -1,7 +1,8 @@
 ---
-title: Page header
+title: Shop page header
 description: Set up the banner area above your shop pages with background images and breadcrumbs.
 sidebar:
+  label: Page header
   order: 8
 draft: false
 ---

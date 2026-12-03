@@ -51,7 +51,7 @@ draft: false # set true to hide from prod build
 ---
 ```
 
-## Writing standards (from PLAN.md Step 3)
+## Writing standards
 
 - **Voice**: second person ("you"), present tense, active voice, contractions OK.
 - **No**: "easy", "simple", "just", "obviously", "merely", "of course".
@@ -60,23 +60,20 @@ draft: false # set true to hide from prod build
 - **Admonitions**: `:::note`, `:::tip`, `:::caution`, `:::danger` only.
 - **Plain words**: use not utilize, help not assist, change not modify, turn on/off not enable/disable.
 - **Terms**: Customizer (not Theme Options), demo content (not sample data), menu (not nav bar), sidebar (not side panel).
-- Full style guide: `PLAN.md` Step 3.
+- Full style guide, page patterns, and screenshot standards: `.claude/skills/write-docs/SKILL.md`.
 
-## Current state (see STATUS.md for details)
+## Deploying
 
-- Scaffold complete: 18 section stubs, quality gates, deploy workflow.
-- **Nothing committed to a remote yet.** Repo is local-only on `main`.
-- Deploy workflow (`.github/workflows/deploy.yml`) is gated to `workflow_dispatch` (manual). `push: [main]` trigger is commented out until VPS secrets are configured.
-- Content not started — blocked on Milano-specific inputs (plugins list, purchase code screen, demo data persona, etc.). See `STATUS.md` "Inputs blocking next steps".
+Manual: `./deploy.sh` (build + rsync to the VPS; config in a gitignored `.env`). `.github/workflows/deploy.yml` is `workflow_dispatch` only. See `README.md` "Deploying".
 
 ## Key files
 
-| File                    | Purpose                                                          |
-| ----------------------- | ---------------------------------------------------------------- |
-| `PLAN.md`               | All decisions, writing standards, nav tree, screenshot standards |
-| `STATUS.md`             | What's built, what's deferred, blocking inputs                   |
-| `astro.config.mjs`      | Site config, base path, sidebar                                  |
-| `src/content.config.ts` | Starlight content collection schema                              |
+| File                                 | Purpose                                                |
+| ------------------------------------ | ------------------------------------------------------ |
+| `.claude/skills/write-docs/SKILL.md` | Writing standards, page patterns, screenshot standards |
+| `deploy.sh`                          | Build + rsync deploy                                   |
+| `astro.config.mjs`                   | Site config, base path, sidebar                        |
+| `src/content.config.ts`              | Starlight content collection schema                    |
 
 ## Conventions
 

@@ -17,9 +17,8 @@ Run this checklist silently. If anything is unclear, ASK before drafting — don
 
 1. **Locate the page**. Is there a stub under `src/content/docs/<section>/`? If so, read it. If the user gave a topic but no path, propose one based on `astro.config.mjs` sidebar.
 2. **Identify the page type** — how-to, reference, tutorial, or landing (see §3). The type dictates structure.
-3. **Check `PLAN.md`** for the section's brief if one exists (Step 6 has full briefs for Getting Started pages).
-4. **Check `STATUS.md`** for blocking inputs. If the page depends on Milano-specific data you don't have (purchase-code screen, plugin list, demo persona, etc.), draft what you can and leave a clearly-marked `<!-- TODO(user): ... -->` block rather than guessing.
-5. **Confirm scope with the user** if the brief is ambiguous (one paragraph? full page? rewrite vs. patch?). Default: a complete page.
+3. **Check for Milano-specific facts you don't have** (admin screen names, option labels, plugin list, demo store data). Draft what you can and leave a clearly-marked `<!-- TODO(user): ... -->` block rather than guessing.
+4. **Confirm scope with the user** if the brief is ambiguous (one paragraph? full page? rewrite vs. patch?). Default: a complete page.
 
 ---
 
@@ -225,7 +224,7 @@ You must register your purchase code before Milano can check for updates.
 
 ---
 
-## 6. Screenshots — apply Step 5 standards
+## 6. Screenshots
 
 When you reference a screenshot, use this exact pattern:
 
@@ -300,12 +299,11 @@ Do not paste the page contents back into the chat — the file is the artifact.
 Ask before drafting when:
 
 - The page brief is ambiguous (what's the goal? who's the reader on this specific page?).
-- The page depends on Milano-specific facts you don't have and that aren't in `PLAN.md` / `STATUS.md` (e.g. the exact name of a Milano admin screen).
+- The page depends on Milano-specific facts you don't have and that aren't in the existing docs (e.g. the exact name of a Milano admin screen).
 - The user gave a one-word topic and there's no stub or brief to anchor against.
 
 Do **not** ask before drafting when:
 
-- The brief is in `PLAN.md` Step 6 (Getting Started pages).
 - The stub already has frontmatter that pins down title + description.
 - The page is a landing / index page — structure is fixed by Pattern D.
 
@@ -314,6 +312,4 @@ Do **not** ask before drafting when:
 ## Reference links
 
 - Voice before/after examples: [`examples/voice-examples.md`](./examples/voice-examples.md)
-- Full plan & decisions: `PLAN.md`
-- Current state & blocking inputs: `STATUS.md`
 - Sidebar / nav tree: `astro.config.mjs`

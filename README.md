@@ -4,7 +4,7 @@ User documentation for the [Milano](https://milano.uix.store/) WordPress theme b
 
 Live site (once launched): `https://docs.uix.store/milano/`
 
-This is the contributor README. The full plan, decisions, and writing standards live in [`PLAN.md`](./PLAN.md).
+This is the contributor README. Writing standards live in [`CLAUDE.md`](./CLAUDE.md) and `.claude/skills/write-docs/`.
 
 ## Setup
 
@@ -40,7 +40,7 @@ description: Replace the default Milano logo, set a retina version, and adjust i
 
 `description` is the meta description — keep it specific and under ~160 characters.
 
-Voice and style rules are in [`PLAN.md`](./PLAN.md) Step 3. The short version: concise, friendly, second person, present tense, no patronizing words.
+Voice and style rules are in [`CLAUDE.md`](./CLAUDE.md) and `.claude/skills/write-docs/SKILL.md`. The short version: concise, friendly, second person, present tense, no patronizing words.
 
 ## Quality gates
 
@@ -58,17 +58,49 @@ pnpm exec markdownlint-cli2 "**/*.md"
 
 ## Deploying
 
-`main` is production. Every push to `main` triggers `.github/workflows/deploy.yml`, which:
+`main` is production. The site is static: you build it locally and copy `./dist/` to the VPS with `rsync` over SSH.
 
-1. Builds the site with Astro.
-2. `rsync`s `./dist/` to the VPS over SSH.
-3. Purges Cloudflare cache for `/milano/*`.
+### Deploy with `deploy.sh`
 
-Required GitHub repo secrets (see [`PLAN.md`](./PLAN.md) Step 1):
+Create a gitignored `.env` in the repo root:
+
+```bash
+SSH_TARGET=user@host        # or a Host alias from ~/.ssh/config
+SSH_PORT=22
+DEPLOY_PATH=/absolute/path/to/milano/   # must end in /milano/
+DEPLOY_OWNER=                           # optional, for example www-data:www-data
+```
+
+Then run:
+
+```bash
+./deploy.sh --dry-run   # show what would change
+./deploy.sh             # build + deploy
+```
+
+The script warns if you're not on `main` or have uncommitted changes. It also stops if `rsync --delete` would remove more than 500 server files. `deploy.sh` doesn't purge Cloudflare, so purge `/milano/*` yourself if the old pages stay cached.
+
+### Nginx
+
+Inside the existing `docs.uix.store` server block:
+
+```nginx
+location /milano/ {
+    alias /var/www/docs.uix.store/milano/;
+    try_files $uri $uri/ $uri/index.html =404;
+    index index.html;
+}
+```
+
+Adjust the path to match your server. The site uses `trailingSlash: 'always'`, so keep URLs consistent to avoid redirect loops and duplicate URLs.
+
+### GitHub Actions (manual)
+
+`.github/workflows/deploy.yml` does the same job from CI, but only runs from the **Actions** tab (`workflow_dispatch`). The `push` trigger is commented out. To turn it on, add these repo secrets and uncomment the trigger:
 
 - `VPS_SSH_HOST`, `VPS_SSH_USER`, `VPS_SSH_KEY`, `VPS_DEPLOY_PATH`
 - `VPS_SSH_PORT` (optional, defaults to 22)
-- `CLOUDFLARE_ZONE_ID`, `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ZONE_ID`, `CLOUDFLARE_API_TOKEN` (scope the token to **Zone → Cache Purge** only)
 
 ## Project structure
 
@@ -81,6 +113,6 @@ Required GitHub repo secrets (see [`PLAN.md`](./PLAN.md) Step 1):
 │   ├── assets/                 # screenshots & images (mirror docs structure)
 │   └── styles/custom.css       # brand overrides
 ├── public/                     # static files served as-is
-├── .github/workflows/          # CI / deploy
-└── PLAN.md                     # the plan that drives this repo
+├── .github/workflows/          # manual deploy workflow
+└── deploy.sh                   # build + rsync deploy
 ```

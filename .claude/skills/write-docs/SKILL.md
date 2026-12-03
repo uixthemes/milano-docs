@@ -47,7 +47,7 @@ Direction: **concise, friendly, nothing fancy.**
 
 ---
 
-## 2. Banned words & plain-word swaps (Vale enforces; pre-empt it)
+## 2. Banned words & plain-word swaps
 
 **Banned outright** — they patronize the reader:
 
@@ -317,4 +317,3 @@ Do **not** ask before drafting when:
 - Full plan & decisions: `PLAN.md`
 - Current state & blocking inputs: `STATUS.md`
 - Sidebar / nav tree: `astro.config.mjs`
-- Vale custom rules: `.vale/styles/Milano/`

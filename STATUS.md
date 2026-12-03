@@ -8,7 +8,7 @@ Companion to [`PLAN.md`](./PLAN.md). The plan locks decisions; this file tracks 
 
 - Repo scaffolded with Starlight (Astro 6.3.3 + Starlight 0.39.2).
 - All 17 sections wired into the sidebar with stub `index.md` pages.
-- Quality gates in place: Prettier, markdownlint, husky pre-commit, Vale config skeleton.
+- Quality gates in place: Prettier, markdownlint, husky pre-commit.
 - GitHub Actions deploy workflow written (`.github/workflows/deploy.yml`).
 - Build verified: 26 pages generated locally; both Prettier and markdownlint pass clean.
 - Git initialised on `main` and pushed to a **public** GitHub repo `milano-docs`.
@@ -43,13 +43,7 @@ Companion to [`PLAN.md`](./PLAN.md). The plan locks decisions; this file tracks 
 
 ### Step 3 — Writing Standards
 
-- ✅ `.vale.ini` — uses write-good, proselint, alex, plus Milano package
-- ✅ `.vale/styles/Milano/Terminology.yml` — Customizer/demo content/sidebar/menu lock-ins
-- ✅ `.vale/styles/Milano/BannedWords.yml` — easy, simple, just, obviously, merely, of course
-- ✅ `.vale/styles/Milano/PlainWords.yml` — utilize→use, assist→help, modify→change, etc.
-- ✅ `.vale/styles/Milano/README.md` — install + usage notes
-- ⏳ Vale binary not installed locally (documented in README: `brew install vale && vale sync`)
-- ⏳ Vale not in CI yet — defer until content is real
+- Writing rules live in `CLAUDE.md` and `.claude/skills/write-docs/`. Vale was dropped (Dec 2026).
 
 ### Step 4 — Information Architecture
 
@@ -146,5 +140,5 @@ Suggested next sessions, in priority order:
 
 ## Open questions to keep in mind
 
-- Should we add a `ci.yml` workflow for PR validation (Vale + lint + build), or stay with pre-commit only? Decision deferred until a second contributor joins.
+- Should we add a `ci.yml` workflow for PR validation (lint + build), or stay with pre-commit only? Decision deferred until a second contributor joins.
 - Sub-pages within each section — do we create all of them as stubs upfront, or only when about to write? Current state is "only section landing pages exist". A future session could decide.

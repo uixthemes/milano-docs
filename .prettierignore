@@ -3,4 +3,3 @@ dist
 .astro
 .claude
 pnpm-lock.yaml
-.vale/styles

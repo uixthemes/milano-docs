@@ -20,7 +20,3 @@ dist/
 # AI
 CLAUDE.local.md
 
-# Vale
-.vale/styles/alex
-.vale/styles/proselint
-.vale/styles/write-good

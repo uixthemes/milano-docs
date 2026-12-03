@@ -256,20 +256,13 @@ draft: false
 - Dates: "May 15, 2026" format.
 - Terminology lock-ins (start of glossary): **Customizer** (not Theme Options), **demo content** (not sample data), **menu** (not nav), **sidebar** (not side panel), **header builder / footer builder** (lowercase mid-sentence).
 
-### Linting & enforcement — strict, automated
+### Linting & enforcement
 
-- **Engine**: [Vale](https://vale.sh/).
-- **Style packages**: `write-good`, `proselint`, `alex` (inclusive language).
-- **Custom Milano rules** (in-repo at `.vale/styles/Milano/`):
-  - Banned words: "easy", "simple", "just", "obviously", "merely", "of course".
-  - Terminology enforcement (Customizer, demo content, etc.).
-  - Title sentence-case check.
-- **Where it runs**:
-  - Locally via the editor (Vale plugin for VS Code).
-  - Pre-commit via `lint-staged` on staged `.md` files.
-  - CI job on every PR — failing Vale checks block merge.
+- Prose is not linted. Vale was tried and dropped (Dec 2026): it was never wired into pre-commit or CI, and word-level rules added noise without improving clarity.
+- The writing rules in this step live in `CLAUDE.md` and `.claude/skills/write-docs/`, where they guide drafting.
+- Automated checks: Prettier, markdownlint, and the build-time link validator.
 
-### Inclusive language rules (enforced by `alex` + custom rules)
+### Inclusive language rules
 
 - No "easy", "simple", "just", "obviously" — patronizing.
 - "They" instead of "he/she". Rewrite to "you" where possible.
@@ -296,7 +289,7 @@ Direction: **concise, friendly, nothing fancy.**
 
 5. **Skip celebrations and hedges.** No "Awesome!", "Great job!", "You're all set!". No "you might want to consider…" — say "do X" or "we recommend X".
 
-### Plain-word preferences (enforced by Vale)
+### Plain-word preferences
 
 | Use           | Not                                    |
 | ------------- | -------------------------------------- |
@@ -311,7 +304,6 @@ Direction: **concise, friendly, nothing fancy.**
 
 ### Open items
 
-- [ ] Author the `.vale/styles/Milano/` custom rules file (during Step 2 implementation) — encode the banned words, terminology lock-ins, and plain-word preferences above
 - [ ] Author the "common patterns" examples for the contributor README (during Step 6, alongside the first real pages)
 
 ## Step 4 — Information Architecture
@@ -491,7 +483,6 @@ Author's choice of tool — output must match these rules:
 - Describe what's shown; never lead with "Screenshot of…".
 - ✅ "Customizer panel with the brand-blue color selected for primary buttons"
 - ❌ "Screenshot of the Customizer"
-- Enforced by Vale rule (`alt-text-required`).
 
 ### Demo data persona — "Milano Demo Store"
 
@@ -603,7 +594,7 @@ Sections:
 ### Acceptance criteria (every page)
 
 - [ ] `title` and `description` frontmatter present.
-- [ ] Voice matches Step 3 rules; Vale passes clean.
+- [ ] Voice matches Step 3 rules.
 - [ ] Every image has descriptive alt text per Step 5 rules.
 - [ ] Screenshots follow Step 5 standards (capture env, naming, compression).
 - [ ] At least one "next step" link at the bottom.

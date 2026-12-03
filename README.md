@@ -48,14 +48,12 @@ Pre-commit runs automatically and formats / lints staged files:
 
 - **Prettier** — formats Markdown and config files.
 - **Markdownlint** — catches broken Markdown.
-- **Vale** — prose linter (terminology, banned words, plain language). Optional locally; install with `brew install vale && vale sync`.
 
 To run any of these manually:
 
 ```bash
 pnpm exec prettier --check .
 pnpm exec markdownlint-cli2 "**/*.md"
-vale src/content/docs            # only if Vale is installed locally
 ```
 
 ## Deploying
@@ -83,7 +81,6 @@ Required GitHub repo secrets (see [`PLAN.md`](./PLAN.md) Step 1):
 │   ├── assets/                 # screenshots & images (mirror docs structure)
 │   └── styles/custom.css       # brand overrides
 ├── public/                     # static files served as-is
-├── .vale/                      # Vale style configuration
 ├── .github/workflows/          # CI / deploy
 └── PLAN.md                     # the plan that drives this repo
 ```

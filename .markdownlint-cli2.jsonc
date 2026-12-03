@@ -12,5 +12,5 @@
     "MD041": false,
   },
   "globs": ["**/*.{md,mdx}"],
-  "ignores": ["node_modules/**", "dist/**", ".astro/**", ".claude/**", ".vale/**", "CHANGELOG.md"],
+  "ignores": ["node_modules/**", "dist/**", ".astro/**", ".claude/**", "CHANGELOG.md"],
 }
